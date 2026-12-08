@@ -378,7 +378,10 @@ div.csl-indent {
   <li><a href="#cost-the-best-models-were-also-the-cheapest" id="toc-cost-the-best-models-were-also-the-cheapest" class="nav-link" data-scroll-target="#cost-the-best-models-were-also-the-cheapest">Cost: the best models were also the cheapest</a></li>
   <li><a href="#dropout-what-happens-without-it" id="toc-dropout-what-happens-without-it" class="nav-link" data-scroll-target="#dropout-what-happens-without-it">Dropout: what happens without it</a></li>
   </ul></li>
-  <li><a href="#the-final-model-version-10" id="toc-the-final-model-version-10" class="nav-link" data-scroll-target="#the-final-model-version-10">The final model (version 10)</a></li>
+  <li><a href="#the-final-model-version-10" id="toc-the-final-model-version-10" class="nav-link" data-scroll-target="#the-final-model-version-10">The final model (version 10)</a>
+  <ul class="collapse">
+  <li><a href="#specificity-96.6-on-average" id="toc-specificity-96.6-on-average" class="nav-link" data-scroll-target="#specificity-96.6-on-average">Specificity: 96.6 % on average</a></li>
+  </ul></li>
   <li><a href="#what-i-would-do-differently" id="toc-what-i-would-do-differently" class="nav-link" data-scroll-target="#what-i-would-do-differently">What I would do differently</a></li>
   <li><a href="#from-project-to-paper" id="toc-from-project-to-paper" class="nav-link" data-scroll-target="#from-project-to-paper">From project to paper</a></li>
   </ul>
@@ -410,10 +413,10 @@ div.csl-indent {
 <p><span class="value">90 %</span> <span class="label">test accuracy</span></p>
 </div>
 <div class="stat">
-<p><span class="value">0.91</span> <span class="label">macro F1-score</span></p>
+<p><span class="value">96.6 %</span> <span class="label">mean specificity</span></p>
 </div>
 <div class="stat">
-<p><span class="value">10</span> <span class="label">model versions trained</span></p>
+<p><span class="value">0.91</span> <span class="label">macro F1-score</span></p>
 </div>
 <div class="stat">
 <p><span class="value">150 h</span> <span class="label">of GPU training</span></p>
@@ -855,6 +858,50 @@ Figure&nbsp;4.10: Recall, precision and specificity per stage for the final mode
 </div>
 </div>
 </div>
+<section id="specificity-96.6-on-average" class="level3">
+<h3 class="anchored" data-anchor-id="specificity-96.6-on-average">Specificity: 96.6 % on average</h3>
+<p>Specificity answers a clinically important question: <strong>how often does the model raise a false alarm?</strong> For each stage, it takes every test scan that does <em>not</em> belong to that stage and counts how many the model correctly leaves out. Averaged over the four stages, the final model reaches <strong>96.6 %</strong>.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-alz-specificity" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-alz-specificity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="alzheimer-fyp_files/figure-html/fig-alz-specificity-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-alz-specificity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.11: Specificity per stage, computed from the test-set confusion matrix. Each bar holds all the test scans that are not this stage: green ones were correctly left out, orange ones were wrongly labelled as this stage. The dashed line is the mean, 96.6 %.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The few false alarms come mostly from the neighbouring early stages: 160 healthy scans were labelled <em>very mild</em>, and 199 very-mild scans were labelled <em>healthy</em>. Moderate dementia is almost never predicted wrongly (12 false alarms in 5,504 scans), so its specificity is 99.8 %.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Code: specificity per stage
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>conf_matrix <span class="op">=</span> confusion_matrix(y_test, y_pred)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>specificities <span class="op">=</span> []</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(conf_matrix.shape[<span class="dv">0</span>]):          <span class="co"># one stage against the rest</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    tp <span class="op">=</span> conf_matrix[i, i]</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    fp <span class="op">=</span> conf_matrix[:, i].<span class="bu">sum</span>() <span class="op">-</span> tp</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    fn <span class="op">=</span> conf_matrix[i, :].<span class="bu">sum</span>() <span class="op">-</span> tp</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    tn <span class="op">=</span> conf_matrix.<span class="bu">sum</span>() <span class="op">-</span> (tp <span class="op">+</span> fp <span class="op">+</span> fn)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    specificities.append(tn <span class="op">/</span> (tn <span class="op">+</span> fp))</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Average Specificity: </span><span class="sc">{</span>np<span class="sc">.</span>mean(specificities)<span class="sc">:.4f}</span><span class="ss">"</span>)   <span class="co"># 0.9662</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-alz-f1" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -863,13 +910,14 @@ Figure&nbsp;4.10: Recall, precision and specificity per stage for the final mode
 <img src="alzheimer-fyp_files/figure-html/fig-alz-f1-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-alz-f1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.11: F1-score per stage for every version. All versions handle moderate dementia; very mild dementia is what separates good models from weak ones. The thick line is the final model.
+Figure&nbsp;4.12: F1-score per stage for every version. All versions handle moderate dementia; very mild dementia is what separates good models from weak ones. The thick line is the final model.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p>The hardest boundary is the one that matters most clinically: <strong>very mild versus healthy</strong>. About one very-mild scan in nine is labelled healthy, and those are exactly the patients early detection is meant to catch.</p>
+</section>
 </section>
 <section id="what-i-would-do-differently" class="level2">
 <h2 class="anchored" data-anchor-id="what-i-would-do-differently">What I would do differently</h2>
