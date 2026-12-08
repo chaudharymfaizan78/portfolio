@@ -64,8 +64,8 @@ code-tools: false
   <a class="feature" href="chapters/alzheimer-fyp.html">
     <div class="feature-art art-research">
       <i class="bi bi-activity"></i>
-      <div class="metric"><b>90.6%</b><span>accuracy</span></div>
-      <div class="metric"><b>96%</b><span>specificity</span></div>
+      <div class="metric"><b>90%</b><span>accuracy</span></div>
+      <div class="metric"><b>10</b><span>CNN versions</span></div>
     </div>
     <div class="feature-body">
       <span class="badge-pub">Peer-reviewed · JICTRA 2026</span>

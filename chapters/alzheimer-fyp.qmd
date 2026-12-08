@@ -1,6 +1,9 @@
 ---
 title: "Alzheimer's stages from brain MRI"
-subtitle: "Final-year project: ten CNN variants, three optimisers, and what made the difference"
+subtitle: "Final-year project: ten CNN versions, three optimisers, and what made the difference"
+code-tools: false
+execute:
+  echo: false
 ---
 
 ::: {.project-meta}
@@ -22,12 +25,28 @@ Augmented Alzheimer MRI dataset, Kaggle [@augmentedalzheimer]
 :::
 :::
 
-This page is the code side of the project behind my
-[peer-reviewed paper](research.qmd) [@fatima2026alzheimer]. It walks through
-the experiments in the order we ran them, from a first two-layer network to
-the final model, with the code that matters at each step. The figures are
-redrawn from the training logs saved in our notebooks; the models themselves
-were trained on CPU, at up to 40 minutes per epoch, and are not re-run here.
+::: {.stat-row}
+::: {.stat}
+[90 %]{.value}
+[test accuracy]{.label}
+:::
+::: {.stat}
+[0.91]{.value}
+[macro F1-score]{.label}
+:::
+::: {.stat}
+[10]{.value}
+[model versions trained]{.label}
+:::
+::: {.stat}
+[150 h]{.value}
+[of training on CPU]{.label}
+:::
+:::
+
+This page is the project behind my [peer-reviewed paper](research.qmd)
+[@fatima2026alzheimer]. Every chart is drawn from the training logs saved in
+our notebooks; the code for each step is in the collapsed boxes.
 
 ```{r}
 #| label: alz-setup
@@ -47,37 +66,46 @@ variants <- read_csv(file.path(alz_dir, "variants.csv"), show_col_types = FALSE)
 history  <- read_csv(file.path(alz_dir, "training-history.csv"), show_col_types = FALSE)
 
 stages <- c("NonDemented", "VeryMildDemented", "MildDemented", "ModerateDemented")
+stage_labels <- c("Healthy", "Very mild", "Mild", "Moderate")
 opt_colours <- c(Adam = "#1F7A6D", AdamW = "#1D3557", SGD = "#D55E00")
+
+change <- c(
+  `1`  = "2 conv layers (baseline)",
+  `2`  = "+ 3rd conv layer",
+  `3`  = "Adam → AdamW",
+  `4`  = "Adam → SGD, 40 epochs",
+  `5`  = "SGD, 60 epochs",
+  `6`  = "SGD, 80 epochs",
+  `7`  = "Adam, dropout 0.2",
+  `8`  = "+ 2nd dense layer",
+  `9`  = "no dropout",
+  `10` = "final: 128 px, held-out test"
+)
+variants <- variants |>
+  mutate(label = paste0("V", version, " · ", change[as.character(version)]))
 ```
 
 ## The question
 
 Alzheimer's disease is easiest to slow down when it is caught early, at the
-*very mild* stage. A structural MRI scan holds the signal (shrinking
-hippocampus, widening ventricles), but the early stages look very similar to
-a healthy brain. We asked: **how far can a small convolutional network,
-trained from scratch, go in sorting axial MRI slices into four stages?** And,
-because a bigger network is not automatically a better one, **which choices of
-depth, dropout and optimiser actually move the result?**
+*very mild* stage. An MRI scan holds the signal, but the early stages look
+very much like a healthy brain. We asked: **how far can a small convolutional
+network, trained from scratch, go in sorting MRI slices into four stages?**
+And **which choices (depth, dropout, optimiser) actually move the result?**
 
 ## The data
 
-The dataset contains 2-D axial MRI slices in four classes. The original set
-is small and very unbalanced: only 64 scans show moderate dementia. The
-augmented version (rotation, scaling, translation, contrast changes) brings every
-class to a comparable size, and that is the one we trained on.
-
 ```{r}
 #| label: fig-alz-classes
-#| fig-height: 3.6
-#| fig-cap: "Number of scans per class, before and after augmentation. Augmentation multiplies the rare moderate-dementia class by 100."
+#| fig-height: 3.4
+#| fig-cap: "Scans per class, before and after augmentation. Augmentation multiplies the rare moderate class by 100 and evens out the classes."
 
 tibble(
-  stage    = rep(stages, 2),
-  set      = rep(c("Original (6,400 scans)", "Augmented (33,984 scans)"), each = 4),
-  n        = c(3200, 2240, 896, 64, 9600, 8960, 8960, 6464)
+  stage = rep(stage_labels, 2),
+  set   = rep(c("Original (6,400 scans)", "Augmented (33,984 scans)"), each = 4),
+  n     = c(3200, 2240, 896, 64, 9600, 8960, 8960, 6464)
 ) |>
-  mutate(stage = factor(stage, levels = rev(stages)),
+  mutate(stage = factor(stage, levels = rev(stage_labels)),
          set   = fct_inorder(set)) |>
   ggplot(aes(n, stage)) +
   geom_col(fill = "#1F7A6D", width = .7) +
@@ -87,12 +115,12 @@ tibble(
   labs(x = "Scans", y = NULL)
 ```
 
-![One row of sample slices per class, from healthy (top) to moderate dementia (bottom). The differences between neighbouring stages are subtle.](../assets/img/alzheimer/mri-samples.png){#fig-alz-mri fig-alt="A grid of brain MRI slices, five per class, for the four stages of dementia." width=85%}
+![Sample slices per class, from healthy (top) to moderate dementia (bottom). The differences between neighbouring stages are subtle.](../assets/img/alzheimer/mri-samples.png){#fig-alz-mri fig-alt="A grid of brain MRI slices, five per class, for the four stages of dementia." width=80%}
 
-Loading uses Keras' directory iterator, which reads the class from the folder
-name and keeps 20 % of the images aside:
+::: {.callout-note collapse="true" appearance="simple"}
+## Code: loading the images
 
-```{.python filename="Loading the images (versions 1 to 9)"}
+```python
 datagen = ImageDataGenerator(rescale=1.0 / 255.0, validation_split=0.2)
 
 train_generator = datagen.flow_from_directory(
@@ -103,16 +131,56 @@ validation_generator = datagen.flow_from_directory(
     "AugmentedAlzheimerDataset", target_size=(224, 224), batch_size=32,
     class_mode="categorical", shuffle=False, subset="validation")   # 6,796 images
 ```
+:::
 
-## Ten versions, one change at a time
+## Ten versions at a glance
 
-We kept the training loop fixed (categorical cross-entropy, batch size 32,
-early stopping on the validation loss with a patience of five epochs, best
-weights restored) and changed **one thing per version**:
+We kept the training loop fixed (batch size 32, early stopping after five
+epochs without improvement) and changed **one thing per version**.
+
+```{r}
+#| label: fig-alz-versions
+#| fig-height: 4.6
+#| fig-cap: "Accuracy of each version on images it did not train on. The third convolutional layer (V2) gives the biggest jump; SGD (V4–V6) is the weakest optimiser. Versions 1–9 are scored on the validation split, version 10 on a separate test set."
+
+variants |>
+  mutate(label = fct_reorder(label, -version)) |>
+  ggplot(aes(accuracy, label, colour = optimizer)) +
+  geom_segment(aes(x = .75, xend = accuracy, yend = label), linewidth = 1.6, alpha = .35) +
+  geom_point(size = 4) +
+  geom_text(aes(label = percent(accuracy, 1)), hjust = -.5, size = 3.4,
+            colour = "#1B2420") +
+  scale_colour_manual(values = opt_colours) +
+  scale_x_continuous(labels = percent_format(1), limits = c(.75, .94)) +
+  labs(x = "Accuracy", y = NULL, colour = NULL)
+```
+
+```{r}
+#| label: fig-alz-curves-all
+#| fig-height: 6.4
+#| fig-cap: "Training (dark) and validation (orange) accuracy, epoch by epoch, for every version. When the dark line climbs far above the orange one, the network is memorising rather than learning."
+
+history |>
+  left_join(select(variants, version, label), by = "version") |>
+  mutate(label = fct_reorder(label, version)) |>
+  pivot_longer(c(accuracy, val_accuracy), names_to = "set", values_to = "acc") |>
+  mutate(set = if_else(set == "accuracy", "Training", "Validation")) |>
+  ggplot(aes(epoch, acc, colour = set)) +
+  geom_line(linewidth = .8) +
+  facet_wrap(~ label, ncol = 5, scales = "free_x",
+             labeller = label_wrap_gen(width = 18)) +
+  scale_colour_manual(values = c(Training = "#1D3557", Validation = "#D55E00")) +
+  scale_x_continuous(breaks = \(lim) unique(round(pretty(lim, n = 3)))) +
+  scale_y_continuous(labels = percent_format(1)) +
+  labs(x = "Epoch", y = "Accuracy", colour = NULL) +
+  theme(strip.text = element_text(size = 8.5))
+```
+
+::: {.callout-note collapse="true" appearance="simple"}
+## Table: every setting and score
 
 ```{r}
 #| label: tbl-alz-variants
-#| tbl-cap: "The ten versions. Accuracy and macro F1 are measured on the 20 % of images held out from training."
 
 variants |>
   transmute(
@@ -121,19 +189,27 @@ variants |>
     `Dense layers` = dense_layers,
     Dropout   = dropout,
     Optimiser = optimizer,
-    `Input`   = paste0(image_size, " px"),
+    Input     = paste0(image_size, " px"),
     Epochs    = paste0(epochs_run, " / ", max_epochs),
     Accuracy  = percent(accuracy, 1),
     `Macro F1` = number(macro_f1, .01)
   ) |>
   kable(align = "clllllrrr")
 ```
+:::
 
-The base network is a classic stack of convolution and max-pooling blocks
-followed by a small dense head. Version 2, the three-block model that the
-later versions start from, looks like this:
+## What made the difference
 
-```{.python filename="Version 2: three convolutional blocks"}
+### Depth: a third convolutional layer, +5 points
+
+Going from two to three convolutional layers (V1 → V2) raised accuracy from
+84 % to 89 %. The extra pooling step also shrinks the feature map, so the
+deeper model has *fewer* parameters.
+
+::: {.callout-note collapse="true" appearance="simple"}
+## Code: the three-layer network (version 2)
+
+```python
 model = Sequential([
     Conv2D(32, (3, 3), activation="relu", input_shape=(224, 224, 3)),
     MaxPooling2D((2, 2)),
@@ -154,74 +230,77 @@ early_stopping = EarlyStopping(monitor="val_loss", patience=5,
 history = model.fit(train_generator, validation_data=validation_generator,
                     epochs=40, callbacks=[early_stopping])
 ```
+:::
 
-### A third convolutional block: +5 points
-
-Going from two to three blocks (version 1 → 2) is the single biggest jump:
-accuracy rises from 84 % to 89 %. The extra pooling step also shrinks the
-flattened feature map from 186,624 to 86,528 values, so the three-block
-model has *fewer* parameters than the two-block one.
-
-### The optimiser: Adam beats SGD, even with more epochs
+### The optimiser: Adam beats SGD
 
 ```{r}
 #| label: fig-alz-optimisers
-#| fig-height: 4
-#| fig-cap: "Validation accuracy per epoch for the same three-block network trained with three optimisers. SGD with momentum needs 60+ epochs to approach what Adam reaches in about 15, and still falls short."
+#| fig-height: 3.8
+#| fig-cap: "Validation accuracy per epoch for the same network with three optimisers. SGD needs 60+ epochs to approach what Adam reaches in about 15, and still falls short."
 
 history |>
   filter(version %in% c(2, 3, 6)) |>
   left_join(select(variants, version, optimizer), by = "version") |>
   ggplot(aes(epoch, val_accuracy, colour = optimizer)) +
-  geom_line(linewidth = .9) +
+  geom_line(linewidth = 1) +
   scale_colour_manual(values = opt_colours) +
   scale_y_continuous(labels = percent_format(1)) +
   labs(x = "Epoch", y = "Validation accuracy", colour = NULL)
 ```
 
-Adam and AdamW (versions 2 and 3) end level at 89 %; weight decay brought
-nothing measurable here. SGD with momentum at the same learning rate
-(versions 4 to 6) learns far more slowly: after 40 epochs it is at 79 %, and
-even 65 epochs leave it at 85 %. At about 33 minutes per epoch on our
-hardware, that difference was not only about accuracy.
+### Cost: the best models were also the cheapest
 
-### Dropout and a second dense layer: faster, but watch the gap
+```{r}
+#| label: fig-alz-cost
+#| fig-height: 4
+#| fig-cap: "Accuracy against total training time. The SGD runs cost 23 to 38 hours each for lower accuracy; the final model trained in under an hour."
 
-Lowering dropout to 0.2 (version 7), then adding a 128-unit dense layer
-(version 8), cut training from about 30 epochs to 11 or 12, for the same accuracy. Removing
-dropout entirely (version 9) shows why it was there:
+variants |>
+  left_join(history |> group_by(version) |> summarise(hours = sum(seconds) / 3600),
+            by = "version") |>
+  ggplot(aes(hours, accuracy, colour = optimizer)) +
+  geom_point(size = 4) +
+  geom_text(aes(label = if_else(version %in% c(7, 9), NA, paste0("V", version))),
+            vjust = -1.1, size = 3.3, show.legend = FALSE, na.rm = TRUE) +
+  annotate("text", x = 3.2, y = .88, label = "V7, V9", hjust = 0, size = 3.3,
+           colour = "#1F7A6D") +
+  scale_colour_manual(values = opt_colours) +
+  scale_y_continuous(labels = percent_format(1), limits = c(.77, .92)) +
+  labs(x = "Training time (hours)", y = "Accuracy", colour = NULL)
+```
+
+### Dropout: what happens without it
 
 ```{r}
 #| label: fig-alz-overfit
-#| fig-height: 4
-#| fig-cap: "Training versus validation loss. With dropout 0.5 and a small dense head (version 2), the two curves stay together. Without dropout (version 9), training loss falls to almost zero while validation loss turns back up after epoch 6: the network is memorising."
+#| fig-height: 3.8
+#| fig-cap: "Training versus validation loss. With dropout (V2) the curves stay together. Without dropout (V9) training loss drops to almost zero while validation loss turns back up after epoch 6: the network is memorising."
 
 history |>
   filter(version %in% c(2, 9)) |>
-  mutate(version = if_else(version == 2, "Version 2 · dropout 0.5",
-                           "Version 9 · no dropout")) |>
+  mutate(version = if_else(version == 2, "V2 · dropout 0.5", "V9 · no dropout")) |>
   pivot_longer(c(loss, val_loss), names_to = "set", values_to = "value") |>
   mutate(set = if_else(set == "loss", "Training", "Validation")) |>
   ggplot(aes(epoch, value, colour = set)) +
-  geom_line(linewidth = .9) +
+  geom_line(linewidth = 1) +
   facet_wrap(~ version, scales = "free_x") +
   scale_colour_manual(values = c(Training = "#1D3557", Validation = "#D55E00")) +
-  labs(x = "Epoch", y = "Cross-entropy loss", colour = NULL)
+  labs(x = "Epoch", y = "Loss", colour = NULL)
 ```
 
 ## The final model (version 10)
 
-The last version combines what worked: three convolutional blocks, two dense
-layers with dropout 0.5 between them, and Adam. We also changed how the model
-is **evaluated**. Versions 1 to 9 were scored on the validation split that
-early stopping also watched. For version 10 we loaded the images into memory,
-made a **stratified 80 / 20 train–test split** with a fixed seed, and let
-early stopping use a further 20 % of the training part, so the test images
-play no role at all in training. Reducing the input to 128 × 128 pixels cut
-the parameter count from about 11 million to 3.3 million and an epoch from
-35 minutes to under 2½.
+The final version combines what worked: three convolutional layers, two dense
+layers with dropout 0.5, and Adam. It is also evaluated more strictly: 20 % of
+the images are set aside as a **test set** that plays no part in training.
+Smaller 128 × 128 inputs cut the model from about 11 to 3.3 million
+parameters and an epoch to under 2½ minutes.
 
-```{.python filename="Version 10: held-out test set and final architecture"}
+::: {.callout-note collapse="true" appearance="simple"}
+## Code: test split and final architecture
+
+```python
 X_train, X_test, y_train, y_test = train_test_split(
     images, labels, test_size=0.2, stratify=labels, random_state=42)
 
@@ -243,117 +322,135 @@ model.compile(optimizer=Adam(), loss="sparse_categorical_crossentropy",
 
 history = model.fit(X_train, y_train, epochs=50, batch_size=32,
                     validation_split=0.2, callbacks=[early_stopping])
-```
 
-::: {.stat-row}
-::: {.stat}
-[90.1 %]{.value}
-[test accuracy]{.label}
-:::
-::: {.stat}
-[96.6 %]{.value}
-[mean specificity]{.label}
-:::
-::: {.stat}
-[0.91]{.value}
-[macro F1-score]{.label}
-:::
-::: {.stat}
-[3.3 M]{.value}
-[parameters]{.label}
-:::
+test_loss, test_accuracy = model.evaluate(X_test, y_test)   # 0.901
+```
 :::
 
 ```{r}
+#| label: fig-alz-final-curves
+#| fig-height: 3.6
+#| fig-cap: "Training of the final model. Validation accuracy levels off around 90 % after 15 epochs; early stopping ends training at epoch 21 and keeps the best weights."
+
+history |>
+  filter(version == 10) |>
+  pivot_longer(c(accuracy, val_accuracy, loss, val_loss),
+               names_to = "metric", values_to = "value") |>
+  mutate(set   = if_else(str_starts(metric, "val_"), "Validation", "Training"),
+         panel = if_else(str_ends(metric, "accuracy"), "Accuracy", "Loss")) |>
+  ggplot(aes(epoch, value, colour = set)) +
+  geom_line(linewidth = 1) +
+  facet_wrap(~ panel, scales = "free_y") +
+  scale_colour_manual(values = c(Training = "#1D3557", Validation = "#D55E00")) +
+  labs(x = "Epoch", y = NULL, colour = NULL)
+```
+
+On the **6,797 test scans**, the final model is right **90 % of the time**.
+
+```{r}
 #| label: fig-alz-confusion
-#| fig-height: 4.6
-#| fig-cap: "Confusion matrix of the final model on the 6,797 test scans, as a share of each true class. Moderate dementia is recognised perfectly; almost all errors are between neighbouring early stages."
+#| fig-height: 4.4
+#| fig-cap: "Confusion matrix on the test set, as a share of each true class. Moderate dementia is always recognised; almost all errors are between neighbouring early stages."
 
 cm <- matrix(c(1711,  160,   49,    0,
                 199, 1483,  105,    5,
                  43,  104, 1638,    7,
                   0,    0,    0, 1293),
-             nrow = 4, byrow = TRUE, dimnames = list(truth = stages, predicted = stages))
+             nrow = 4, byrow = TRUE,
+             dimnames = list(truth = stage_labels, predicted = stage_labels))
 
 as_tibble(as.table(cm)) |>
   group_by(truth) |>
   mutate(share = n / sum(n)) |>
   ungroup() |>
-  mutate(truth = factor(truth, levels = rev(stages)),
-         predicted = factor(predicted, levels = stages)) |>
+  mutate(truth = factor(truth, levels = rev(stage_labels)),
+         predicted = factor(predicted, levels = stage_labels)) |>
   ggplot(aes(predicted, truth, fill = share)) +
   geom_tile(colour = "white", linewidth = 1) +
   geom_text(aes(label = paste0(comma(n), "\n", percent(share, 1)),
                 colour = share > .5), size = 3.2, lineheight = .9) +
   scale_fill_gradient(low = "#FAF8F3", high = "#1F7A6D", guide = "none") +
   scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = "#1B2420"), guide = "none") +
-  scale_x_discrete(position = "top", labels = \(x) str_remove(x, "Demented")) +
-  scale_y_discrete(labels = \(x) str_remove(x, "Demented")) +
+  scale_x_discrete(position = "top") +
   labs(x = "Predicted", y = "True stage") +
   theme(panel.grid = element_blank(), axis.text.x = element_text(face = "bold"))
 ```
 
-Specificity is computed per class, one class against the other three, and
-then averaged:
+Accuracy alone hides *how* the model is wrong, so we also looked at each
+stage separately:
 
-```{.python filename="Specificity per class"}
-for i in range(conf_matrix.shape[0]):
-    tp = conf_matrix[i, i]
-    fp = conf_matrix[:, i].sum() - tp
-    fn = conf_matrix[i, :].sum() - tp
-    tn = conf_matrix.sum() - (tp + fp + fn)
-    specificities.append(tn / (tn + fp))
+- **Recall** (sensitivity): of the scans that really are this stage, how many
+  the model finds.
+- **Precision**: of the scans the model labels as this stage, how many are right.
+- **Specificity**: of the scans that are *not* this stage, how many the model
+  correctly leaves out. This is high (95–100 %) for every stage because each
+  stage is compared with the three others together; it is not the accuracy.
+
+```{r}
+#| label: fig-alz-per-stage
+#| fig-height: 3.8
+#| fig-cap: "Recall, precision and specificity per stage for the final model on the test set. Very mild dementia is the hardest stage to find: 83 % recall, the lowest of the four."
+
+tibble(
+  stage = rep(stage_labels, 3),
+  metric = rep(c("Recall", "Precision", "Specificity"), each = 4),
+  value = c(0.89, 0.83, 0.91, 1.00,
+            0.88, 0.85, 0.91, 0.99,
+            0.9504, 0.9473, 0.9692, 0.9978)
+) |>
+  mutate(stage = factor(stage, levels = stage_labels),
+         metric = fct_inorder(metric)) |>
+  ggplot(aes(stage, value, fill = metric)) +
+  geom_col(position = position_dodge(.8), width = .75) +
+  geom_text(aes(label = percent(value, 1)), position = position_dodge(.8),
+            vjust = -.4, size = 2.9) +
+  scale_fill_manual(values = c(Recall = "#D55E00", Precision = "#1D3557",
+                               Specificity = "#1F7A6D")) +
+  scale_y_continuous(labels = percent_format(1), limits = c(0, 1.08),
+                     breaks = seq(0, 1, .25)) +
+  labs(x = NULL, y = NULL, fill = NULL)
 ```
-
-The hardest boundary is the clinically interesting one: **very mild versus
-healthy**. One very-mild scan in nine is classified as healthy, and those are
-exactly the patients early detection is meant to catch.
 
 ```{r}
 #| label: fig-alz-f1
-#| fig-height: 3.8
-#| fig-cap: "F1-score per stage for every version. All versions find moderate dementia easily; the very-mild class is the one that separates good models from weak ones. The thick line is the final model (version 10)."
+#| fig-height: 3.6
+#| fig-cap: "F1-score per stage for every version. All versions handle moderate dementia; very mild dementia is what separates good models from weak ones. The thick line is the final model."
 
 variants |>
   select(version, optimizer, starts_with("f1_")) |>
   pivot_longer(starts_with("f1_"), names_to = "stage", values_to = "f1",
                names_prefix = "f1_") |>
   mutate(stage = factor(stage, levels = c("non", "verymild", "mild", "moderate"),
-                        labels = c("Non", "Very mild", "Mild", "Moderate"))) |>
+                        labels = stage_labels)) |>
   ggplot(aes(stage, f1)) +
   geom_line(aes(group = version), colour = "grey80") +
   geom_point(aes(colour = optimizer), size = 2.4) +
   geom_line(data = \(d) filter(d, version == 10), aes(group = version),
-            colour = "#1F7A6D", linewidth = 1.1) +
+            colour = "#1F7A6D", linewidth = 1.2) +
   scale_colour_manual(values = opt_colours) +
-  labs(x = "Dementia stage", y = "F1-score", colour = NULL)
+  labs(x = NULL, y = "F1-score", colour = NULL)
 ```
+
+The hardest boundary is the one that matters most clinically: **very mild
+versus healthy**. About one very-mild scan in nine is labelled healthy, and
+those are exactly the patients early detection is meant to catch.
 
 ## What I would do differently
 
-Looking back at this code two years later, with a Master's in data science
-under way, three things stand out.
-
-- **Leakage through augmentation.** The augmented dataset contains several
+- **Split before augmenting.** The augmented dataset holds several
   transformed copies of each original scan, and we split *after*
-  augmentation. A rotated copy of a test scan can therefore sit in the
-  training set, which makes every score on this page optimistic. The right
-  order is: split the original scans (by patient, if the IDs are available),
-  then augment the training part only.
-- **One test set, used once.** Versions 1 to 9 were compared on the same
-  split that early stopping monitored. Version 10 fixed that, but the
-  comparison between versions should also be made on data no decision was
-  based on, ideally with cross-validation and confidence intervals: a one-
-  or two-point gap between versions is within noise here.
-- **Explainability before accuracy.** A clinician will not trust a
-  classification without knowing where the network looked. Grad-CAM heat
-  maps, and transfer learning from a network pretrained on larger medical
-  image collections, were our two recommendations for future work, and they
-  are where I would start.
+  augmentation, so a rotated copy of a test scan can sit in the training set.
+  The scores on this page are therefore likely optimistic. The right order:
+  split the original scans first, then augment the training part only.
+- **Compare versions on untouched data.** Versions 1–9 were scored on the
+  split that early stopping also watched. Cross-validation with confidence
+  intervals would show that a 1–2 point gap between versions is within noise.
+- **Show where the network looks.** Grad-CAM heat maps and transfer learning
+  from a pretrained network were our two recommendations for future work, and
+  they are where I would start.
 
 ## From project to paper
 
 The paper [@fatima2026alzheimer], written with Z. Fatima, Dr Noreen and
-Rimsha Butt and published in
-JICTRA in June 2026, presents this architecture search and the optimiser
-ablation in a compact form. The [research page](research.qmd) summarises it.
+Rimsha Butt and published in JICTRA in June 2026, presents this architecture
+search in compact form. The [research page](research.qmd) summarises it.

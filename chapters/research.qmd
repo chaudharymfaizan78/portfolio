@@ -22,16 +22,16 @@ Z. Fatima, I. Noreen, R. Butt, **M. F. Chaudhary**
 
 ::: {.stat-row}
 ::: {.stat}
-[90.6 %]{.value}
+[90 %]{.value}
 [test accuracy]{.label}
 :::
 ::: {.stat}
-[96 %]{.value}
-[specificity]{.label}
+[0.91]{.value}
+[macro F1-score]{.label}
 :::
 ::: {.stat}
-[90 %]{.value}
-[F1-score]{.label}
+[4]{.value}
+[dementia stages]{.label}
 :::
 ::: {.stat}
 [11]{.value}
@@ -51,9 +51,10 @@ one fixed network, we optimised the architecture: eleven CNN variants were
 compared while tuning the learning rate, batch size, dropout rate and
 optimiser (Adam, AdamW, SGD) in an ablation study.
 
-**Result.** The best configuration reached **90.6 % accuracy, 96 %
-specificity and a 90 % F1-score**. The high specificity matters clinically:
-few healthy patients are wrongly flagged.
+**Result.** The best configuration classifies **90 % of unseen scans
+correctly** (macro F1-score 0.91). Moderate dementia is always recognised;
+most errors are between healthy and very mild dementia, the stages that look
+most alike.
 
 **My contribution.** The paper grew out of my Bachelor's final-year project at
 Bahria University (see below), which I designed and implemented: the CNN
@@ -71,11 +72,11 @@ A CNN classifier for Alzheimer's disease stages from MRI scans (Python,
 TensorFlow, Keras), focused on detecting the earliest stages, built with
 Rimsha Butt under the supervision of Dr Iram Noreen. Ten versions of the
 network were trained, changing one thing at a time: depth, dense head,
-dropout and optimiser. The final model reaches 90.1 % accuracy and 96.6 %
-mean specificity on a held-out test set. This project is the basis of the
+dropout and optimiser. The final model classifies 90 % of the scans in a
+held-out test set correctly. This project is the basis of the
 publication above.
 
-[Read the full write-up, with code and figures →](alzheimer-fyp.qmd)
+[See the charts and code →](alzheimer-fyp.qmd)
 
 ## Statistical modelling of heart-disease data
 
