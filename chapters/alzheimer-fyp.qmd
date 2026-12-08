@@ -40,7 +40,7 @@ Augmented Alzheimer MRI dataset, Kaggle [@augmentedalzheimer]
 :::
 ::: {.stat}
 [150 h]{.value}
-[of training on CPU]{.label}
+[of GPU training]{.label}
 :::
 :::
 
