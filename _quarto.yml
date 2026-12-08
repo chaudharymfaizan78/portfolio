@@ -18,7 +18,11 @@ book:
     title: "Faizan Chaudhary"
     left:
       - text: "Research"
-        href: chapters/research.qmd
+        menu:
+          - text: "Publications"
+            href: chapters/research.qmd
+          - text: "Alzheimer's stages from brain MRI"
+            href: chapters/alzheimer-fyp.qmd
       - text: "Data science"
         menu:
           - text: "Urban trees of Saint-Germain-en-Laye"
@@ -47,6 +51,7 @@ book:
     - part: "Research"
       chapters:
         - chapters/research.qmd
+        - chapters/alzheimer-fyp.qmd
     - part: "Data science · ENSAI"
       chapters:
         - chapters/01-EDA.qmd

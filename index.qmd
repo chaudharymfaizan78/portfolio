@@ -61,7 +61,7 @@ code-tools: false
     <h2>Research &amp; data science</h2>
   </div>
 
-  <a class="feature" href="chapters/research.html">
+  <a class="feature" href="chapters/alzheimer-fyp.html">
     <div class="feature-art art-research">
       <i class="bi bi-activity"></i>
       <div class="metric"><b>90.6%</b><span>accuracy</span></div>
@@ -74,7 +74,7 @@ code-tools: false
          four stages of dementia. Grew out of my IGNITE-funded final-year
          project at Bahria University.</p>
       <div class="chips"><span>Deep learning</span><span>TensorFlow</span><span>Medical imaging</span></div>
-      <span class="more">Read the publication <i class="bi bi-arrow-right"></i></span>
+      <span class="more">See the code and results <i class="bi bi-arrow-right"></i></span>
     </div>
   </a>
 

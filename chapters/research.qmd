@@ -68,13 +68,14 @@ neural networks · deep learning · hyperparameter optimisation
 IGNITE funding*
 
 A CNN classifier for Alzheimer's disease stages from MRI scans (Python,
-TensorFlow, Keras), focused on detecting the earliest stages. This project is
-the basis of the publication above.
+TensorFlow, Keras), focused on detecting the earliest stages, built with
+Rimsha Butt under the supervision of Dr Iram Noreen. Ten versions of the
+network were trained, changing one thing at a time: depth, dense head,
+dropout and optimiser. The final model reaches 90.1 % accuracy and 96.6 %
+mean specificity on a held-out test set. This project is the basis of the
+publication above.
 
-::: callout-note
-## Coming soon
-The full project write-up, with code and figures, will be added here.
-:::
+[Read the full write-up, with code and figures →](alzheimer-fyp.qmd)
 
 ## Statistical modelling of heart-disease data
 
