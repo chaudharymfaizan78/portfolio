@@ -30,8 +30,8 @@ Z. Fatima, I. Noreen, R. Butt, **M. F. Chaudhary**
 [macro F1-score]{.label}
 :::
 ::: {.stat}
-[4]{.value}
-[dementia stages]{.label}
+[96.6 %]{.value}
+[mean specificity]{.label}
 :::
 ::: {.stat}
 [11]{.value}
@@ -54,7 +54,8 @@ optimiser (Adam, AdamW, SGD) in an ablation study.
 **Result.** The best configuration classifies **90 % of unseen scans
 correctly** (macro F1-score 0.91). Moderate dementia is always recognised;
 most errors are between healthy and very mild dementia, the stages that look
-most alike.
+most alike. Its mean specificity is **96.6 %**: on average, fewer than
+4 % of the scans that do not belong to a stage are wrongly labelled as that stage.
 
 **My contribution.** The paper grew out of my Bachelor's final-year project at
 Bahria University (see below), which I designed and implemented: the CNN

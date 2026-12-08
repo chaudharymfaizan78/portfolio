@@ -31,12 +31,12 @@ Augmented Alzheimer MRI dataset, Kaggle [@augmentedalzheimer]
 [test accuracy]{.label}
 :::
 ::: {.stat}
-[0.91]{.value}
-[macro F1-score]{.label}
+[96.6 %]{.value}
+[mean specificity]{.label}
 :::
 ::: {.stat}
-[10]{.value}
-[model versions trained]{.label}
+[0.91]{.value}
+[macro F1-score]{.label}
 :::
 ::: {.stat}
 [150 h]{.value}
@@ -410,6 +410,73 @@ tibble(
                      breaks = seq(0, 1, .25)) +
   labs(x = NULL, y = NULL, fill = NULL)
 ```
+
+### Specificity: 96.6 % on average
+
+Specificity answers a clinically important question: **how often does the
+model raise a false alarm?** For each stage, it takes every test scan that
+does *not* belong to that stage and counts how many the model correctly
+leaves out. Averaged over the four stages, the final model reaches
+**96.6 %**.
+
+```{r}
+#| label: fig-alz-specificity
+#| fig-height: 3.6
+#| fig-cap: "Specificity per stage, computed from the test-set confusion matrix. Each bar holds all the test scans that are not this stage: green ones were correctly left out, orange ones were wrongly labelled as this stage. The dashed line is the mean, 96.6 %."
+
+spec <- tibble(
+  stage     = stage_labels,
+  negatives = sum(cm) - rowSums(cm),          # scans that are not this stage
+  fp        = colSums(cm) - diag(cm)          # wrongly predicted as this stage
+) |>
+  mutate(tn = negatives - fp,
+         specificity = tn / negatives,
+         stage = factor(stage, levels = rev(stage_labels)))
+
+spec |>
+  pivot_longer(c(tn, fp), names_to = "outcome", values_to = "n") |>
+  mutate(share = n / negatives,
+         outcome = factor(outcome, levels = c("fp", "tn"),
+                          labels = c("Wrongly flagged", "Correctly left out"))) |>
+  ggplot(aes(share, stage, fill = outcome)) +
+  geom_col(width = .65) +
+  geom_vline(xintercept = mean(spec$specificity), linetype = "dashed",
+             colour = "#1B2420") +
+  geom_text(data = spec,
+            aes(x = 1.01, y = stage,
+                label = paste0(percent(specificity, .1), "  (", comma(fp),
+                               " false alarms in ", comma(negatives), ")")),
+            inherit.aes = FALSE, hjust = 0, size = 3.2) +
+  scale_fill_manual(values = c(`Correctly left out` = "#1F7A6D",
+                               `Wrongly flagged` = "#D55E00"),
+                    breaks = c("Correctly left out", "Wrongly flagged")) +
+  scale_x_continuous(labels = percent_format(1), breaks = seq(0, 1, .25),
+                     expand = expansion(mult = c(0, .55))) +
+  labs(x = NULL, y = NULL, fill = NULL)
+```
+
+The few false alarms come mostly from the neighbouring early stages: 160
+healthy scans were labelled *very mild*, and 199 very-mild scans were labelled
+*healthy*. Moderate dementia is almost never predicted wrongly (12 false
+alarms in 5,504 scans), so its specificity is 99.8 %.
+
+::: {.callout-note collapse="true" appearance="simple"}
+## Code: specificity per stage
+
+```python
+conf_matrix = confusion_matrix(y_test, y_pred)
+
+specificities = []
+for i in range(conf_matrix.shape[0]):          # one stage against the rest
+    tp = conf_matrix[i, i]
+    fp = conf_matrix[:, i].sum() - tp
+    fn = conf_matrix[i, :].sum() - tp
+    tn = conf_matrix.sum() - (tp + fp + fn)
+    specificities.append(tn / (tn + fp))
+
+print(f"Average Specificity: {np.mean(specificities):.4f}")   # 0.9662
+```
+:::
 
 ```{r}
 #| label: fig-alz-f1
