@@ -84,8 +84,3 @@ publication above.
 EDA and feature engineering on a clinical heart-disease dataset, then a
 comparison of seven classifiers: logistic regression, SVM, decision trees,
 random forests, kNN, naive Bayes and QDA.
-
-::: callout-note
-## Coming soon
-The full analysis, with code and results, will be added here.
-:::

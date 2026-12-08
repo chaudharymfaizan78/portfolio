@@ -65,6 +65,7 @@ code-tools: false
     <div class="feature-art art-research">
       <i class="bi bi-activity"></i>
       <div class="metric"><b>90%</b><span>accuracy</span></div>
+      <div class="metric"><b>96.6%</b><span>mean specificity</span></div>
       <div class="metric"><b>10</b><span>CNN versions</span></div>
     </div>
     <div class="feature-body">
