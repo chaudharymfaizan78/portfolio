@@ -92,7 +92,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../chapters/02-tgv-delays.html" rel="next">
-<link href="../chapters/research.html" rel="prev">
+<link href="../chapters/alzheimer-fyp.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -167,10 +167,21 @@ div.csl-indent {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link active" href="../chapters/research.html" aria-current="page"> 
-<span class="menu-text">Research</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-research" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Research</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-research">    
+        <li>
+    <a class="dropdown-item" href="../chapters/research.html">
+ <span class="dropdown-text">Publications</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/alzheimer-fyp.html">
+ <span class="dropdown-text">Alzheimer’s stages from brain MRI</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-science" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Data science</span>
@@ -195,7 +206,7 @@ div.csl-indent {
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="../chapters/development.html"> 
+    <a class="nav-link active" href="../chapters/development.html" aria-current="page"> 
 <span class="menu-text">Software</span></a>
   </li>  
   <li class="nav-item">
@@ -277,6 +288,11 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/research.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Research and publications</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/alzheimer-fyp.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Alzheimer’s stages from brain MRI</span></a>
   </div>
 </li>
       </ul>
@@ -532,7 +548,7 @@ Note
 <div id="tbl-overview" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-overview-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.1: Overview of the raw dataset.
+Table&nbsp;5.1: Overview of the raw dataset.
 </figcaption>
 <div aria-describedby="tbl-overview-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -567,7 +583,7 @@ Table&nbsp;4.1: Overview of the raw dataset.
 </figure>
 </div>
 </div>
-<p>The dataset describes 709 trees with 57 variables (<a href="#tbl-overview" class="quarto-xref">Table&nbsp;<span>4.1</span></a>). With that many columns, it helps to group them by purpose before going further.</p>
+<p>The dataset describes 709 trees with 57 variables (<a href="#tbl-overview" class="quarto-xref">Table&nbsp;<span>5.1</span></a>). With that many columns, it helps to group them by purpose before going further.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -588,7 +604,7 @@ Table&nbsp;4.1: Overview of the raw dataset.
 <div id="tbl-dictionary" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dictionary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.2: The 57 variables grouped by purpose (names as in the source file).
+Table&nbsp;5.2: The 57 variables grouped by purpose (names as in the source file).
 </figcaption>
 <div aria-describedby="tbl-dictionary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -755,7 +771,7 @@ Table&nbsp;4.2: The 57 variables grouped by purpose (names as in the source file
 <div id="tbl-duplicates" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-duplicates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.3: Duplicate checks.
+Table&nbsp;5.3: Duplicate checks.
 </figcaption>
 <div aria-describedby="tbl-duplicates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -782,7 +798,7 @@ Table&nbsp;4.3: Duplicate checks.
 </figure>
 </div>
 </div>
-<p>There are no duplicated rows and no repeated identifiers (<a href="#tbl-duplicates" class="quarto-xref">Table&nbsp;<span>4.3</span></a>): each row is a distinct tree.</p>
+<p>There are no duplicated rows and no repeated identifiers (<a href="#tbl-duplicates" class="quarto-xref">Table&nbsp;<span>5.3</span></a>): each row is a distinct tree.</p>
 </section>
 <section id="missing-values" class="level3">
 <h3 class="anchored" data-anchor-id="missing-values">Missing values</h3>
@@ -799,7 +815,7 @@ Table&nbsp;4.3: Duplicate checks.
 <div id="tbl-missing" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-missing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.4: The 15 variables with the most missing values.
+Table&nbsp;5.4: The 15 variables with the most missing values.
 </figcaption>
 <div aria-describedby="tbl-missing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -909,13 +925,13 @@ Table&nbsp;4.4: The 15 variables with the most missing values.
 <img src="01-EDA_files/figure-html/fig-missing-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-missing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.1: Share of missing values for every variable that has at least one gap.
+Figure&nbsp;5.1: Share of missing values for every variable that has at least one gap.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>35 of the 57 variables have gaps (<a href="#fig-missing" class="quarto-xref">Figure&nbsp;<span>4.1</span></a>). The most incomplete ones are free-text observations and the planned-work columns (<a href="#tbl-missing" class="quarto-xref">Table&nbsp;<span>4.4</span></a>). This is expected rather than worrying: a comment or a prescription only exists when there is something to say or do. The core variables used in this report (species, dimensions, diagnosis) are almost complete.</p>
+<p>35 of the 57 variables have gaps (<a href="#fig-missing" class="quarto-xref">Figure&nbsp;<span>5.1</span></a>). The most incomplete ones are free-text observations and the planned-work columns (<a href="#tbl-missing" class="quarto-xref">Table&nbsp;<span>5.4</span></a>). This is expected rather than worrying: a comment or a prescription only exists when there is something to say or do. The core variables used in this report (species, dimensions, diagnosis) are almost complete.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -931,13 +947,13 @@ Figure&nbsp;4.1: Share of missing values for every variable that has at least on
 <img src="01-EDA_files/figure-html/fig-miss-pattern-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-miss-pattern-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.2: Missingness pattern: each row is a tree and each column a variable (dark = missing).
+Figure&nbsp;5.2: Missingness pattern: each row is a tree and each column a variable (dark = missing).
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p><a href="#fig-miss-pattern" class="quarto-xref">Figure&nbsp;<span>4.2</span></a> shows that gaps often occur <em>together</em>: prescription and scheduling columns are empty for the same trees, because they belong to the same “planned work” record.</p>
+<p><a href="#fig-miss-pattern" class="quarto-xref">Figure&nbsp;<span>5.2</span></a> shows that gaps often occur <em>together</em>: prescription and scheduling columns are empty for the same trees, because they belong to the same “planned work” record.</p>
 </section>
 <section id="implausible-values" class="level3">
 <h3 class="anchored" data-anchor-id="implausible-values">Implausible values</h3>
@@ -965,7 +981,7 @@ Figure&nbsp;4.2: Missingness pattern: each row is a tree and each column a varia
 <div id="tbl-checks" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-checks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.5: Consistency checks on the source values and how each one is handled.
+Table&nbsp;5.5: Consistency checks on the source values and how each one is handled.
 </figcaption>
 <div aria-describedby="tbl-checks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1010,7 +1026,7 @@ Table&nbsp;4.5: Consistency checks on the source values and how each one is hand
 </figure>
 </div>
 </div>
-<p>Two problems appear in <a href="#tbl-checks" class="quarto-xref">Table&nbsp;<span>4.5</span></a>. First, a single tree has a planting year of 200, which is not possible, so it is excluded from anything involving planting year. Second, the <code>diametre</code> column is <strong>exactly 2 x circumference / pi</strong> for every tree, so it seems to contain a systematic calculation error in the source data. Because it is a perfect duplicate of circumference (up to a constant), it adds no information and <strong>circumference is used as the size measure</strong> throughout.</p>
+<p>Two problems appear in <a href="#tbl-checks" class="quarto-xref">Table&nbsp;<span>5.5</span></a>. First, a single tree has a planting year of 200, which is not possible, so it is excluded from anything involving planting year. Second, the <code>diametre</code> column is <strong>exactly 2 x circumference / pi</strong> for every tree, so it seems to contain a systematic calculation error in the source data. Because it is a perfect duplicate of circumference (up to a constant), it adds no information and <strong>circumference is used as the size measure</strong> throughout.</p>
 </section>
 </section>
 <section id="univariate-analysis" class="level2">
@@ -1049,7 +1065,7 @@ Table&nbsp;4.5: Consistency checks on the source values and how each one is hand
 <div id="tbl-num-summary" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-num-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.6: Summary statistics of the numeric variables.
+Table&nbsp;5.6: Summary statistics of the numeric variables.
 </figcaption>
 <div aria-describedby="tbl-num-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1136,7 +1152,7 @@ Table&nbsp;4.6: Summary statistics of the numeric variables.
 </figure>
 </div>
 </div>
-<p><a href="#tbl-num-summary" class="quarto-xref">Table&nbsp;<span>4.6</span></a> gives the typical tree: a median height of 6 m, a median circumference of 60 cm, planted around 2000. For a distribution, a histogram is more telling than a summary line.</p>
+<p><a href="#tbl-num-summary" class="quarto-xref">Table&nbsp;<span>5.6</span></a> gives the typical tree: a median height of 6 m, a median circumference of 60 cm, planted around 2000. For a distribution, a histogram is more telling than a summary line.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -1154,13 +1170,13 @@ Table&nbsp;4.6: Summary statistics of the numeric variables.
 <img src="01-EDA_files/figure-html/fig-num-hist-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-num-hist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.3: Distribution of the four numeric variables.
+Figure&nbsp;5.3: Distribution of the four numeric variables.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Height, circumference and permeable surface are all <strong>right-skewed</strong> (<a href="#fig-num-hist" class="quarto-xref">Figure&nbsp;<span>4.3</span></a>): most trees are small or medium-sized and a few are very large. Planting years pile up on a few rounded values (1980, 2000, 2010) rather than spreading smoothly over time.</p>
+<p>Height, circumference and permeable surface are all <strong>right-skewed</strong> (<a href="#fig-num-hist" class="quarto-xref">Figure&nbsp;<span>5.3</span></a>): most trees are small or medium-sized and a few are very large. Planting years pile up on a few rounded values (1980, 2000, 2010) rather than spreading smoothly over time.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -1178,7 +1194,7 @@ Figure&nbsp;4.3: Distribution of the four numeric variables.
 <img src="01-EDA_files/figure-html/fig-num-box-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-num-box-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.4: Boxplots of the numeric variables; points beyond the whiskers are outliers under the IQR rule.
+Figure&nbsp;5.4: Boxplots of the numeric variables; points beyond the whiskers are outliers under the IQR rule.
 </figcaption>
 </figure>
 </div>
@@ -1206,7 +1222,7 @@ Figure&nbsp;4.4: Boxplots of the numeric variables; points beyond the whiskers a
 <div id="tbl-outliers" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-outliers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.7: Outliers under the 1.5 x IQR rule.
+Table&nbsp;5.7: Outliers under the 1.5 x IQR rule.
 </figcaption>
 <div aria-describedby="tbl-outliers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1256,7 +1272,7 @@ Table&nbsp;4.7: Outliers under the 1.5 x IQR rule.
 </figure>
 </div>
 </div>
-<p>The outliers in <a href="#tbl-outliers" class="quarto-xref">Table&nbsp;<span>4.7</span></a> are mostly <strong>genuine</strong>: old, large trees and wide planting beds exist in any town. They are therefore kept rather than removed. The one truly erroneous value (planting year 200) was already handled in <a href="#sec-quality" class="quarto-xref"><span>Data quality</span></a>.</p>
+<p>The outliers in <a href="#tbl-outliers" class="quarto-xref">Table&nbsp;<span>5.7</span></a> are mostly <strong>genuine</strong>: old, large trees and wide planting beds exist in any town. They are therefore kept rather than removed. The one truly erroneous value (planting year 200) was already handled in <a href="#sec-quality" class="quarto-xref"><span>Data quality</span></a>.</p>
 </section>
 </section>
 <section id="categorical-variables" class="level3">
@@ -1322,13 +1338,13 @@ Table&nbsp;4.7: Outliers under the 1.5 x IQR rule.
 <img src="01-EDA_files/figure-html/fig-cat-structure-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cat-structure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.5: Age, size, habit, soil and situation of the trees (count and share of trees with a known value).
+Figure&nbsp;5.5: Age, size, habit, soil and situation of the trees (count and share of trees with a known value).
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>The population is dominated by <strong>adult and young-adult trees on street rows</strong>, mostly under 10 m tall (<a href="#fig-cat-structure" class="quarto-xref">Figure&nbsp;<span>4.5</span></a>). Very old trees (mature adults) and isolated or grove trees are rare, so conclusions about them rest on very few observations.</p>
+<p>The population is dominated by <strong>adult and young-adult trees on street rows</strong>, mostly under 10 m tall (<a href="#fig-cat-structure" class="quarto-xref">Figure&nbsp;<span>5.5</span></a>). Very old trees (mature adults) and isolated or grove trees are rare, so conclusions about them rest on very few observations.</p>
 </section>
 <section id="health-and-vigour" class="level4">
 <h4 class="anchored" data-anchor-id="health-and-vigour">Health and vigour</h4>
@@ -1345,13 +1361,13 @@ Figure&nbsp;4.5: Age, size, habit, soil and situation of the trees (count and sh
 <img src="01-EDA_files/figure-html/fig-cat-health-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cat-health-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.6: Health diagnosis, growth vigour and expected remaining lifespan.
+Figure&nbsp;5.6: Health diagnosis, growth vigour and expected remaining lifespan.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Most trees are in <strong>good condition</strong> (<a href="#fig-cat-health" class="quarto-xref">Figure&nbsp;<span>4.6</span></a>): they are classed C1 or C2, grow vigorously and are expected to live more than 15 more years. Trees needing removal (C5) and declining trees are a small minority, but they matter most to the municipality.</p>
+<p>Most trees are in <strong>good condition</strong> (<a href="#fig-cat-health" class="quarto-xref">Figure&nbsp;<span>5.6</span></a>): they are classed C1 or C2, grow vigorously and are expected to live more than 15 more years. Trees needing removal (C5) and declining trees are a small minority, but they matter most to the municipality.</p>
 </section>
 <section id="neighbourhoods" class="level4">
 <h4 class="anchored" data-anchor-id="neighbourhoods">Neighbourhoods</h4>
@@ -1367,7 +1383,7 @@ Figure&nbsp;4.6: Health diagnosis, growth vigour and expected remaining lifespan
 <img src="01-EDA_files/figure-html/fig-district-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-district-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.7: Number of inventoried trees per neighbourhood.
+Figure&nbsp;5.7: Number of inventoried trees per neighbourhood.
 </figcaption>
 </figure>
 </div>
@@ -1390,7 +1406,7 @@ Figure&nbsp;4.7: Number of inventoried trees per neighbourhood.
 <img src="01-EDA_files/figure-html/fig-genus-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-genus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.8: The 10 most frequent tree genera.
+Figure&nbsp;5.8: The 10 most frequent tree genera.
 </figcaption>
 </figure>
 </div>
@@ -1408,13 +1424,13 @@ Figure&nbsp;4.8: The 10 most frequent tree genera.
 <img src="01-EDA_files/figure-html/fig-species-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-species-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.9: The 15 most frequent species (genus + species epithet; cultivars are merged).
+Figure&nbsp;5.9: The 15 most frequent species (genus + species epithet; cultivars are merged).
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>The canopy is <strong>highly concentrated</strong> (<a href="#fig-genus" class="quarto-xref">Figure&nbsp;<span>4.8</span></a> and <a href="#fig-species" class="quarto-xref">Figure&nbsp;<span>4.9</span></a>): the most frequent genus alone represents 49% of the trees, and the 26 genera in total are unevenly represented.</p>
+<p>The canopy is <strong>highly concentrated</strong> (<a href="#fig-genus" class="quarto-xref">Figure&nbsp;<span>5.8</span></a> and <a href="#fig-species" class="quarto-xref">Figure&nbsp;<span>5.9</span></a>): the most frequent genus alone represents 49% of the trees, and the 26 genera in total are unevenly represented.</p>
 </section>
 <section id="planting-dates" class="level3">
 <h3 class="anchored" data-anchor-id="planting-dates">Planting dates</h3>
@@ -1434,13 +1450,13 @@ Figure&nbsp;4.9: The 15 most frequent species (genus + species epithet; cultivar
 <img src="01-EDA_files/figure-html/fig-planting-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-planting-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.10: Number of trees by planting year (5-year bins).
+Figure&nbsp;5.10: Number of trees by planting year (5-year bins).
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p><a href="#fig-planting" class="quarto-xref">Figure&nbsp;<span>4.10</span></a> shows the age structure of the town’s trees. Planting years are usually rounded to a decade in the source (1980, 1990, 2000…), so the spikes are partly an artefact of estimation and should not be read as precise planting campaigns. The health diagnoses themselves were all made in 2020.</p>
+<p><a href="#fig-planting" class="quarto-xref">Figure&nbsp;<span>5.10</span></a> shows the age structure of the town’s trees. Planting years are usually rounded to a decade in the source (1980, 1990, 2000…), so the spikes are partly an artefact of estimation and should not be read as precise planting campaigns. The health diagnoses themselves were all made in 2020.</p>
 </section>
 </section>
 <section id="bivariate-analysis" class="level2">
@@ -1477,13 +1493,13 @@ Figure&nbsp;4.10: Number of trees by planting year (5-year bins).
 <img src="01-EDA_files/figure-html/fig-correlation-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-correlation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.11: Spearman rank correlations between the numeric variables.
+Figure&nbsp;5.11: Spearman rank correlations between the numeric variables.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Height and circumference are strongly and positively linked (<a href="#fig-correlation" class="quarto-xref">Figure&nbsp;<span>4.11</span></a>), as expected for a growing tree, and both are negatively linked to planting year: <strong>older trees are taller and thicker</strong>. Circumference is very strongly tied to planting year, height only moderately. Permeable surface has a weaker link with size (around 0.3).</p>
+<p>Height and circumference are strongly and positively linked (<a href="#fig-correlation" class="quarto-xref">Figure&nbsp;<span>5.11</span></a>), as expected for a growing tree, and both are negatively linked to planting year: <strong>older trees are taller and thicker</strong>. Circumference is very strongly tied to planting year, height only moderately. Permeable surface has a weaker link with size (around 0.3).</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -1500,7 +1516,7 @@ Figure&nbsp;4.11: Spearman rank correlations between the numeric variables.
 <img src="01-EDA_files/figure-html/fig-scatter-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-scatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.12: Height against circumference, coloured by age class, with a smoothed trend (loess). Points are slightly jittered because heights and circumferences are recorded in rounded steps.
+Figure&nbsp;5.12: Height against circumference, coloured by age class, with a smoothed trend (loess). Points are slightly jittered because heights and circumferences are recorded in rounded steps.
 </figcaption>
 </figure>
 </div>
@@ -1525,13 +1541,13 @@ Figure&nbsp;4.12: Height against circumference, coloured by age class, with a sm
 <img src="01-EDA_files/figure-html/fig-box-age-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-box-age-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.13: Circumference by age class.
+Figure&nbsp;5.13: Circumference by age class.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>The age classes in the data line up with the measurements (<a href="#fig-box-age" class="quarto-xref">Figure&nbsp;<span>4.13</span></a>): circumference rises steadily from “young” to “mature adult”. This reassures us that the age classes are consistent with the measured dimensions.</p>
+<p>The age classes in the data line up with the measurements (<a href="#fig-box-age" class="quarto-xref">Figure&nbsp;<span>5.13</span></a>): circumference rises steadily from “young” to “mature adult”. This reassures us that the age classes are consistent with the measured dimensions.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -1552,13 +1568,13 @@ Figure&nbsp;4.13: Circumference by age class.
 <img src="01-EDA_files/figure-html/fig-box-genus-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-box-genus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.14: Height of the six most frequent genera (sorted by median).
+Figure&nbsp;5.14: Height of the six most frequent genera (sorted by median).
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Typical heights are similar across the main genera, with medians of roughly 5 to 7 m (<a href="#fig-box-genus" class="quarto-xref">Figure&nbsp;<span>4.14</span></a>). Genus therefore explains little of the variation in height on its own; individual tree age and growing conditions matter more.</p>
+<p>Typical heights are similar across the main genera, with medians of roughly 5 to 7 m (<a href="#fig-box-genus" class="quarto-xref">Figure&nbsp;<span>5.14</span></a>). Genus therefore explains little of the variation in height on its own; individual tree age and growing conditions matter more.</p>
 </section>
 <section id="health-age-and-vigour" class="level3">
 <h3 class="anchored" data-anchor-id="health-age-and-vigour">Health, age and vigour</h3>
@@ -1596,7 +1612,7 @@ Figure&nbsp;4.14: Height of the six most frequent genera (sorted by median).
 <img src="01-EDA_files/figure-html/fig-heat-age-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-heat-age-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.15: Health diagnosis by age class (label = number of trees; colour = share within each age class).
+Figure&nbsp;5.15: Health diagnosis by age class (label = number of trees; colour = share within each age class).
 </figcaption>
 </figure>
 </div>
@@ -1614,13 +1630,13 @@ Figure&nbsp;4.15: Health diagnosis by age class (label = number of trees; colour
 <img src="01-EDA_files/figure-html/fig-heat-vigour-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-heat-vigour-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.16: Health diagnosis by growth vigour (label = number of trees; colour = share within each vigour class).
+Figure&nbsp;5.16: Health diagnosis by growth vigour (label = number of trees; colour = share within each vigour class).
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Two patterns stand out. <strong>Older trees are more often diagnosed with lesions</strong> than young ones: the share of healthy (C1) trees falls steadily from young to adult trees (<a href="#fig-heat-age" class="quarto-xref">Figure&nbsp;<span>4.15</span></a>). The few <strong>declining trees</strong> are mostly in the worst classes (<a href="#fig-heat-vigour" class="quarto-xref">Figure&nbsp;<span>4.16</span></a>), but the link is not a clean gradient: trees with <em>low growth</em> are often classed C1, possibly because many are young trees that have not yet reached full vigour. Several cells contain only a handful of trees, so percentages there should be read with caution.</p>
+<p>Two patterns stand out. <strong>Older trees are more often diagnosed with lesions</strong> than young ones: the share of healthy (C1) trees falls steadily from young to adult trees (<a href="#fig-heat-age" class="quarto-xref">Figure&nbsp;<span>5.15</span></a>). The few <strong>declining trees</strong> are mostly in the worst classes (<a href="#fig-heat-vigour" class="quarto-xref">Figure&nbsp;<span>5.16</span></a>), but the link is not a clean gradient: trees with <em>low growth</em> are often classed C1, possibly because many are young trees that have not yet reached full vigour. Several cells contain only a handful of trees, so percentages there should be read with caution.</p>
 </section>
 </section>
 <section id="sec-spatial" class="level2">
@@ -1656,7 +1672,7 @@ Figure&nbsp;4.16: Health diagnosis by growth vigour (label = number of trees; co
 <div id="tbl-geo-check" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-geo-check-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.8: Checks on the spatial file.
+Table&nbsp;5.8: Checks on the spatial file.
 </figcaption>
 <div aria-describedby="tbl-geo-check-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1695,7 +1711,7 @@ Table&nbsp;4.8: Checks on the spatial file.
 </figure>
 </div>
 </div>
-<p>The spatial file agrees with the CSV (<a href="#tbl-geo-check" class="quarto-xref">Table&nbsp;<span>4.8</span></a>). Coordinates are rounded to three decimals (about 80-110 m), so several trees can share the exact same point; this affects how dense the maps look and is a limit on how precisely a tree can be located.</p>
+<p>The spatial file agrees with the CSV (<a href="#tbl-geo-check" class="quarto-xref">Table&nbsp;<span>5.8</span></a>). Coordinates are rounded to three decimals (about 80-110 m), so several trees can share the exact same point; this affects how dense the maps look and is a limit on how precisely a tree can be located.</p>
 <section id="trees-per-neighbourhood" class="level3">
 <h3 class="anchored" data-anchor-id="trees-per-neighbourhood">Trees per neighbourhood</h3>
 <div class="cell">
@@ -1712,7 +1728,7 @@ Table&nbsp;4.8: Checks on the spatial file.
 <div id="tbl-district" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-district-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.9: Trees per neighbourhood and share diagnosed as C3 or worse.
+Table&nbsp;5.9: Trees per neighbourhood and share diagnosed as C3 or worse.
 </figcaption>
 <div aria-describedby="tbl-district-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1762,7 +1778,7 @@ Table&nbsp;4.9: Trees per neighbourhood and share diagnosed as C3 or worse.
 </figure>
 </div>
 </div>
-<p>The share of poorly diagnosed trees is around 2-10 % in most neighbourhoods (<a href="#tbl-district" class="quarto-xref">Table&nbsp;<span>4.9</span></a>). Q7 stands out at 75 %, but it holds only 12 trees, so this is a small-sample effect and not evidence of a district-wide problem.</p>
+<p>The share of poorly diagnosed trees is around 2-10 % in most neighbourhoods (<a href="#tbl-district" class="quarto-xref">Table&nbsp;<span>5.9</span></a>). Q7 stands out at 75 %, but it holds only 12 trees, so this is a small-sample effect and not evidence of a district-wide problem.</p>
 </section>
 <section id="static-map" class="level3">
 <h3 class="anchored" data-anchor-id="static-map">Static map</h3>
@@ -1781,13 +1797,13 @@ Table&nbsp;4.9: Trees per neighbourhood and share diagnosed as C3 or worse.
 <img src="01-EDA_files/figure-html/fig-map-static-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-map-static-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.17: Location of every tree, coloured by health diagnosis. Grey points were not assessed.
+Figure&nbsp;5.17: Location of every tree, coloured by health diagnosis. Grey points were not assessed.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>The trees follow the street network (<a href="#fig-map-static" class="quarto-xref">Figure&nbsp;<span>4.17</span></a>), which is what we expect from an inventory dominated by street rows. Trees with poorer diagnoses (orange and red) are visible across several neighbourhoods; <a href="#tbl-district" class="quarto-xref">Table&nbsp;<span>4.9</span></a> puts numbers on the differences.</p>
+<p>The trees follow the street network (<a href="#fig-map-static" class="quarto-xref">Figure&nbsp;<span>5.17</span></a>), which is what we expect from an inventory dominated by street rows. Trees with poorer diagnoses (orange and red) are visible across several neighbourhoods; <a href="#tbl-district" class="quarto-xref">Table&nbsp;<span>5.9</span></a> puts numbers on the differences.</p>
 </section>
 <section id="interactive-map" class="level3">
 <h3 class="anchored" data-anchor-id="interactive-map">Interactive map</h3>
@@ -1816,7 +1832,7 @@ Figure&nbsp;4.17: Location of every tree, coloured by health diagnosis. Grey poi
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-map-leaflet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.18: Interactive map of the inventory, coloured by health diagnosis.
+Figure&nbsp;5.18: Interactive map of the inventory, coloured by health diagnosis.
 </figcaption>
 </figure>
 </div>
@@ -1842,13 +1858,13 @@ Figure&nbsp;4.18: Interactive map of the inventory, coloured by health diagnosis
 <img src="01-EDA_files/figure-html/fig-density-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-density-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.19: Two-dimensional density of tree locations (darker = more trees per area).
+Figure&nbsp;5.19: Two-dimensional density of tree locations (darker = more trees per area).
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>The density surface highlights the areas with the most trees (<a href="#fig-density" class="quarto-xref">Figure&nbsp;<span>4.19</span></a>). Compare it with <a href="#tbl-district" class="quarto-xref">Table&nbsp;<span>4.9</span></a>, where the larger neighbourhoods hold most of the inventory.</p>
+<p>The density surface highlights the areas with the most trees (<a href="#fig-density" class="quarto-xref">Figure&nbsp;<span>5.19</span></a>). Compare it with <a href="#tbl-district" class="quarto-xref">Table&nbsp;<span>5.9</span></a>, where the larger neighbourhoods hold most of the inventory.</p>
 </section>
 </section>
 <section id="key-findings" class="level2">
@@ -1956,7 +1972,7 @@ Ville de Saint-Germain-en-Laye. 2020. <em>Arbres Urbains (Saint-Germain-En-Laye)
 // Quarto books mark the first navbar link active on every page; fix it by URL.
 document.addEventListener("DOMContentLoaded", () => {
   const here = location.pathname.split("/").pop() || "index.html";
-  const map = { "research.html": 0, "01-EDA.html": 1, "02-tgv-delays.html": 1,
+  const map = { "research.html": 0, "alzheimer-fyp.html": 0, "01-EDA.html": 1, "02-tgv-delays.html": 1,
                 "03-agentic-phm.html": 1, "04-coursework.html": 1,
                 "development.html": 2, "about.html": 3 };
   const links = document.querySelectorAll(".navbar .navbar-nav .nav-link");
@@ -2421,8 +2437,8 @@ document.addEventListener("DOMContentLoaded", () => {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../chapters/research.html" class="pagination-link" aria-label="Research and publications">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Research and publications</span></span>
+      <a href="../chapters/alzheimer-fyp.html" class="pagination-link" aria-label="Alzheimer's stages from brain MRI">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Alzheimer’s stages from brain MRI</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

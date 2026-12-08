@@ -155,10 +155,21 @@ div.csl-indent {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link active" href="../chapters/research.html" aria-current="page"> 
-<span class="menu-text">Research</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-research" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Research</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-research">    
+        <li>
+    <a class="dropdown-item" href="../chapters/research.html">
+ <span class="dropdown-text">Publications</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/alzheimer-fyp.html">
+ <span class="dropdown-text">Alzheimer’s stages from brain MRI</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-science" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Data science</span>
@@ -183,7 +194,7 @@ div.csl-indent {
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="../chapters/development.html"> 
+    <a class="nav-link active" href="../chapters/development.html" aria-current="page"> 
 <span class="menu-text">Software</span></a>
   </li>  
   <li class="nav-item">
@@ -265,6 +276,11 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/research.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Research and publications</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/alzheimer-fyp.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Alzheimer’s stages from brain MRI</span></a>
   </div>
 </li>
       </ul>
@@ -568,13 +584,13 @@ div.csl-indent {
 <img src="02-tgv-delays_files/figure-html/fig-tgv-national-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tgv-national-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.1: Share of TGVs arriving late each month since 2015. Shaded bands mark major events (from news sources, not from the data): they coincide with peaks but do not prove a cause.
+Figure&nbsp;6.1: Share of TGVs arriving late each month since 2015. Shaded bands mark major events (from news sources, not from the data): they coincide with peaks but do not prove a cause.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Punctuality is getting worse: 2026 is the worst year in the data (<a href="#fig-tgv-national" class="quarto-xref">Figure&nbsp;<span>5.1</span></a>). The COVID years were the most punctual (9.2 % and 9.4 % late in 2020 and 2021), but the month-to-month number of trains barely relates to the share late, so “fewer trains” is not a supported explanation. Summers are worst: <strong>July</strong> averages 14.8 % late against 9.4 % in March.</p>
+<p>Punctuality is getting worse: 2026 is the worst year in the data (<a href="#fig-tgv-national" class="quarto-xref">Figure&nbsp;<span>6.1</span></a>). The COVID years were the most punctual (9.2 % and 9.4 % late in 2020 and 2021), but the month-to-month number of trains barely relates to the share late, so “fewer trains” is not a supported explanation. Summers are worst: <strong>July</strong> averages 14.8 % late against 9.4 % in March.</p>
 </section>
 <section id="act-2-not-all-of-france-is-equal" class="level2">
 <h2 class="anchored" data-anchor-id="act-2-not-all-of-france-is-equal">Act 2 · Not all of France is equal</h2>
@@ -607,13 +623,13 @@ Figure&nbsp;5.1: Share of TGVs arriving late each month since 2015. Shaded bands
 <img src="02-tgv-delays_files/figure-html/fig-tgv-axes-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tgv-axes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.2: Yearly share of late TGVs on the four regional axes, with the national rate in grey. Only years with twelve months of data are shown.
+Figure&nbsp;6.2: Yearly share of late TGVs on the four regional axes, with the national rate in grey. Only years with twelve months of data are shown.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>The axes diverge over time (<a href="#fig-tgv-axes" class="quarto-xref">Figure&nbsp;<span>5.2</span></a>). <strong>Est</strong> was the most punctual regional axis every year until 2022, after which the ranking shuffles. Across all six axes, the <strong>Europe</strong> (international) axis has been the worst in 3 of the 4 full years since 2022.</p>
+<p>The axes diverge over time (<a href="#fig-tgv-axes" class="quarto-xref">Figure&nbsp;<span>6.2</span></a>). <strong>Est</strong> was the most punctual regional axis every year until 2022, after which the ranking shuffles. Across all six axes, the <strong>Europe</strong> (international) axis has been the worst in 3 of the 4 full years since 2022.</p>
 </section>
 <section id="act-3-its-where-not-how-far" class="level2">
 <h2 class="anchored" data-anchor-id="act-3-its-where-not-how-far">Act 3 · It’s where, not how far</h2>
@@ -641,13 +657,13 @@ Figure&nbsp;5.2: Yearly share of late TGVs on the four regional axes, with the n
 <img src="02-tgv-delays_files/figure-html/fig-tgv-types-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tgv-types-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.3: Yearly share of late trains by type of route (counts summed, then divided). International routes rest on far fewer trains.
+Figure&nbsp;6.3: Yearly share of late trains by type of route (counts summed, then divided). International routes rest on far fewer trains.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Routes between two regional cities that do not go through Paris are late more often (19.6 %) than routes to or from Paris (13.9 %), and the gap holds in <strong>every year</strong> from 2018 to 2025, by 2.7 to 8.7 points (<a href="#fig-tgv-types" class="quarto-xref">Figure&nbsp;<span>5.3</span></a>). The data shows <em>where</em> delays concentrate, not <em>why</em>.</p>
+<p>Routes between two regional cities that do not go through Paris are late more often (19.6 %) than routes to or from Paris (13.9 %), and the gap holds in <strong>every year</strong> from 2018 to 2025, by 2.7 to 8.7 points (<a href="#fig-tgv-types" class="quarto-xref">Figure&nbsp;<span>6.3</span></a>). The data shows <em>where</em> delays concentrate, not <em>why</em>.</p>
 </section>
 <section id="act-4-whos-to-blame" class="level2">
 <h2 class="anchored" data-anchor-id="act-4-whos-to-blame">Act 4 · Who’s to blame?</h2>
@@ -696,13 +712,13 @@ Figure&nbsp;5.3: Yearly share of late trains by type of route (counts summed, th
 <img src="02-tgv-delays_files/figure-html/fig-tgv-causes-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tgv-causes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.4: Delay causes as attributed by SNCF, weighted by the number of late trains (2018–2025). Okabe-Ito colour-blind-safe palette.
+Figure&nbsp;6.4: Delay causes as attributed by SNCF, weighted by the number of late trains (2018–2025). Okabe-Ito colour-blind-safe palette.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Mostly the tracks (<a href="#fig-tgv-causes" class="quarto-xref">Figure&nbsp;<span>5.4</span></a>). Weighted by late trains, <strong>tracks</strong> (infrastructure + traffic management) account for 44 % of delays, <strong>trains</strong> (rolling stock + station management) 27 %, <strong>external</strong> causes 21 % and <strong>passengers</strong> 8 %. Two caveats: SNCF attributes the causes itself, and the “tracks first” result depends on our grouping, since no single SNCF category dominates on its own.</p>
+<p>Mostly the tracks (<a href="#fig-tgv-causes" class="quarto-xref">Figure&nbsp;<span>6.4</span></a>). Weighted by late trains, <strong>tracks</strong> (infrastructure + traffic management) account for 44 % of delays, <strong>trains</strong> (rolling stock + station management) 27 %, <strong>external</strong> causes 21 % and <strong>passengers</strong> 8 %. Two caveats: SNCF attributes the causes itself, and the “tracks first” result depends on our grouping, since no single SNCF category dominates on its own.</p>
 </section>
 <section id="visualisation-and-accessibility-choices" class="level2">
 <h2 class="anchored" data-anchor-id="visualisation-and-accessibility-choices">Visualisation and accessibility choices</h2>
@@ -748,7 +764,7 @@ SNCF. 2026. <em>Régularité Mensuelle TGV (Globale, Par Axe Et Par Liaisons)</e
 // Quarto books mark the first navbar link active on every page; fix it by URL.
 document.addEventListener("DOMContentLoaded", () => {
   const here = location.pathname.split("/").pop() || "index.html";
-  const map = { "research.html": 0, "01-EDA.html": 1, "02-tgv-delays.html": 1,
+  const map = { "research.html": 0, "alzheimer-fyp.html": 0, "01-EDA.html": 1, "02-tgv-delays.html": 1,
                 "03-agentic-phm.html": 1, "04-coursework.html": 1,
                 "development.html": 2, "about.html": 3 };
   const links = document.querySelectorAll(".navbar .navbar-nav .nav-link");

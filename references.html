@@ -119,10 +119,21 @@ div.csl-indent {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link active" href="./chapters/research.html" aria-current="page"> 
-<span class="menu-text">Research</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-research" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Research</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-research">    
+        <li>
+    <a class="dropdown-item" href="./chapters/research.html">
+ <span class="dropdown-text">Publications</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./chapters/alzheimer-fyp.html">
+ <span class="dropdown-text">Alzheimer’s stages from brain MRI</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-science" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Data science</span>
@@ -147,7 +158,7 @@ div.csl-indent {
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="./chapters/development.html"> 
+    <a class="nav-link active" href="./chapters/development.html" aria-current="page"> 
 <span class="menu-text">Software</span></a>
   </li>  
   <li class="nav-item">
@@ -228,6 +239,11 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapters/research.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Research and publications</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/alzheimer-fyp.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Alzheimer’s stages from brain MRI</span></a>
   </div>
 </li>
       </ul>
@@ -341,6 +357,9 @@ IEEE Symposium on Visual Languages</em>, 336–43.
 SNCF. 2026. <em>Régularité Mensuelle TGV (Globale, Par Axe Et Par
 Liaisons)</em>. <a href="https://www.data.gouv.fr/datasets/regularite-mensuelle-tgv-par-liaisons">https://www.data.gouv.fr/datasets/regularite-mensuelle-tgv-par-liaisons</a>.
 </div>
+<div id="ref-augmentedalzheimer" class="csl-entry" role="listitem">
+Uraninjo. 2022. <em>Augmented Alzheimer MRI Dataset</em>. Kaggle. <a href="https://www.kaggle.com/datasets/uraninjo/augmented-alzheimer-mri-dataset">https://www.kaggle.com/datasets/uraninjo/augmented-alzheimer-mri-dataset</a>.
+</div>
 <div id="ref-arbres_urbains" class="csl-entry" role="listitem">
 Ville de Saint-Germain-en-Laye. 2020. <em>Arbres Urbains
 (Saint-Germain-En-Laye)</em>. <a href="https://www.data.gouv.fr/datasets/arbres-urbains">https://www.data.gouv.fr/datasets/arbres-urbains</a>.
@@ -354,7 +373,7 @@ Ville de Saint-Germain-en-Laye. 2020. <em>Arbres Urbains
 // Quarto books mark the first navbar link active on every page; fix it by URL.
 document.addEventListener("DOMContentLoaded", () => {
   const here = location.pathname.split("/").pop() || "index.html";
-  const map = { "research.html": 0, "01-EDA.html": 1, "02-tgv-delays.html": 1,
+  const map = { "research.html": 0, "alzheimer-fyp.html": 0, "01-EDA.html": 1, "02-tgv-delays.html": 1,
                 "03-agentic-phm.html": 1, "04-coursework.html": 1,
                 "development.html": 2, "about.html": 3 };
   const links = document.querySelectorAll(".navbar .navbar-nav .nav-link");

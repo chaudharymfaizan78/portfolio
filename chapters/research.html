@@ -37,7 +37,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../chapters/01-EDA.html" rel="next">
+<link href="../chapters/alzheimer-fyp.html" rel="next">
 <link href="../about.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -101,10 +101,21 @@ ul.task-list li input[type="checkbox"] {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link active" href="../chapters/research.html" aria-current="page"> 
-<span class="menu-text">Research</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-research" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Research</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-research">    
+        <li>
+    <a class="dropdown-item" href="../chapters/research.html">
+ <span class="dropdown-text">Publications</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/alzheimer-fyp.html">
+ <span class="dropdown-text">Alzheimer’s stages from brain MRI</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-science" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Data science</span>
@@ -129,7 +140,7 @@ ul.task-list li input[type="checkbox"] {
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="../chapters/development.html"> 
+    <a class="nav-link active" href="../chapters/development.html" aria-current="page"> 
 <span class="menu-text">Software</span></a>
   </li>  
   <li class="nav-item">
@@ -211,6 +222,11 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/research.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Research and publications</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/alzheimer-fyp.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Alzheimer’s stages from brain MRI</span></a>
   </div>
 </li>
       </ul>
@@ -342,20 +358,8 @@ ul.task-list li input[type="checkbox"] {
 <section id="final-year-project-machine-learning-for-alzheimers-disease-and-mci" class="level2">
 <h2 class="anchored" data-anchor-id="final-year-project-machine-learning-for-alzheimers-disease-and-mci">Final-year project: machine learning for Alzheimer’s disease and MCI</h2>
 <p><em>Bachelor’s in Computer Science, Bahria University, Lahore · competitive IGNITE funding</em></p>
-<p>A CNN classifier for Alzheimer’s disease stages from MRI scans (Python, TensorFlow, Keras), focused on detecting the earliest stages. This project is the basis of the publication above.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Coming soon
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The full project write-up, with code and figures, will be added here.</p>
-</div>
-</div>
+<p>A CNN classifier for Alzheimer’s disease stages from MRI scans (Python, TensorFlow, Keras), focused on detecting the earliest stages, built with Rimsha Butt under the supervision of Dr Iram Noreen. Ten versions of the network were trained, changing one thing at a time: depth, dense head, dropout and optimiser. The final model reaches 90.1 % accuracy and 96.6 % mean specificity on a held-out test set. This project is the basis of the publication above.</p>
+<p><a href="../chapters/alzheimer-fyp.html">Read the full write-up, with code and figures →</a></p>
 </section>
 <section id="statistical-modelling-of-heart-disease-data" class="level2">
 <h2 class="anchored" data-anchor-id="statistical-modelling-of-heart-disease-data">Statistical modelling of heart-disease data</h2>
@@ -382,7 +386,7 @@ ul.task-list li input[type="checkbox"] {
 // Quarto books mark the first navbar link active on every page; fix it by URL.
 document.addEventListener("DOMContentLoaded", () => {
   const here = location.pathname.split("/").pop() || "index.html";
-  const map = { "research.html": 0, "01-EDA.html": 1, "02-tgv-delays.html": 1,
+  const map = { "research.html": 0, "alzheimer-fyp.html": 0, "01-EDA.html": 1, "02-tgv-delays.html": 1,
                 "03-agentic-phm.html": 1, "04-coursework.html": 1,
                 "development.html": 2, "about.html": 3 };
   const links = document.querySelectorAll(".navbar .navbar-nav .nav-link");
@@ -801,8 +805,8 @@ document.addEventListener("DOMContentLoaded", () => {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapters/01-EDA.html" class="pagination-link" aria-label="Urban trees of Saint-Germain-en-Laye">
-        <span class="nav-page-text"><span class="chapter-title">Urban trees of Saint-Germain-en-Laye</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../chapters/alzheimer-fyp.html" class="pagination-link" aria-label="Alzheimer's stages from brain MRI">
+        <span class="nav-page-text"><span class="chapter-title">Alzheimer’s stages from brain MRI</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

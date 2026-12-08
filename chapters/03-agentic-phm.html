@@ -155,10 +155,21 @@ div.csl-indent {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link active" href="../chapters/research.html" aria-current="page"> 
-<span class="menu-text">Research</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-research" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Research</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-research">    
+        <li>
+    <a class="dropdown-item" href="../chapters/research.html">
+ <span class="dropdown-text">Publications</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/alzheimer-fyp.html">
+ <span class="dropdown-text">Alzheimer’s stages from brain MRI</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-science" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Data science</span>
@@ -183,7 +194,7 @@ div.csl-indent {
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="../chapters/development.html"> 
+    <a class="nav-link active" href="../chapters/development.html" aria-current="page"> 
 <span class="menu-text">Software</span></a>
   </li>  
   <li class="nav-item">
@@ -265,6 +276,11 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/research.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Research and publications</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/alzheimer-fyp.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Alzheimer’s stages from brain MRI</span></a>
   </div>
 </li>
       </ul>
@@ -482,7 +498,7 @@ div.csl-indent {
 <img src="03-agentic-phm_files/figure-html/fig-phm-grid-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-phm-grid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.1: Baseline tuning on the development engines: each point is one (threshold, persistence) setting. Lower-left is better: few false alarms on healthy engines and an early detection of fouling.
+Figure&nbsp;7.1: Baseline tuning on the development engines: each point is one (threshold, persistence) setting. Lower-left is better: few false alarms on healthy engines and an early detection of fouling.
 </figcaption>
 </figure>
 </div>
@@ -506,7 +522,7 @@ Figure&nbsp;6.1: Baseline tuning on the development engines: each point is one (
 <div id="tbl-phm-test" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-phm-test-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6.1: The baseline on held-out test engines, for three settings.
+Table&nbsp;7.1: The baseline on held-out test engines, for three settings.
 </figcaption>
 <div aria-describedby="tbl-phm-test-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -561,7 +577,7 @@ Table&nbsp;6.1: The baseline on held-out test engines, for three settings.
 </figure>
 </div>
 </div>
-<p>Requiring persistence pays off (<a href="#fig-phm-grid" class="quarto-xref">Figure&nbsp;<span>6.1</span></a>). On the test engines, the chosen rule detects every fouling case with 3% false alarms on healthy engines, against 61% without persistence (<a href="#tbl-phm-test" class="quarto-xref">Table&nbsp;<span>6.1</span></a>). Its limits are structural: it detects fouling a median of 106 flights after it starts, and it has <strong>no way to tell sensor drift from real degradation</strong>. It can only say “inspect the engine” or “keep monitoring”. That gap is the reason to try an agent.</p>
+<p>Requiring persistence pays off (<a href="#fig-phm-grid" class="quarto-xref">Figure&nbsp;<span>7.1</span></a>). On the test engines, the chosen rule detects every fouling case with 3% false alarms on healthy engines, against 61% without persistence (<a href="#tbl-phm-test" class="quarto-xref">Table&nbsp;<span>7.1</span></a>). Its limits are structural: it detects fouling a median of 106 flights after it starts, and it has <strong>no way to tell sensor drift from real degradation</strong>. It can only say “inspect the engine” or “keep monitoring”. That gap is the reason to try an agent.</p>
 </section>
 <section id="agents-against-the-baseline" class="level2">
 <h2 class="anchored" data-anchor-id="agents-against-the-baseline">Agents against the baseline</h2>
@@ -603,7 +619,7 @@ Table&nbsp;6.1: The baseline on held-out test engines, for three settings.
 <img src="03-agentic-phm_files/figure-html/fig-phm-compare-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-phm-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.2: Outcomes on the six development engines (2 healthy, 2 fouling, 2 sensor drift) at decision flight 250. ‘Acceptable’ means ‘intensify monitoring’ where a specific check was expected.
+Figure&nbsp;7.2: Outcomes on the six development engines (2 healthy, 2 fouling, 2 sensor drift) at decision flight 250. ‘Acceptable’ means ‘intensify monitoring’ where a specific check was expected.
 </figcaption>
 </figure>
 </div>
@@ -624,7 +640,7 @@ Figure&nbsp;6.2: Outcomes on the six development engines (2 healthy, 2 fouling, 
 <div id="tbl-phm-compare" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-phm-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6.2: Summary per system and run.
+Table&nbsp;7.2: Summary per system and run.
 </figcaption>
 <div aria-describedby="tbl-phm-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -729,7 +745,7 @@ Table&nbsp;6.2: Summary per system and run.
 </figure>
 </div>
 </div>
-<p>What the first runs show (<a href="#fig-phm-compare" class="quarto-xref">Figure&nbsp;<span>6.2</span></a>, <a href="#tbl-phm-compare" class="quarto-xref">Table&nbsp;<span>6.2</span></a>):</p>
+<p>What the first runs show (<a href="#fig-phm-compare" class="quarto-xref">Figure&nbsp;<span>7.2</span></a>, <a href="#tbl-phm-compare" class="quarto-xref">Table&nbsp;<span>7.2</span></a>):</p>
 <ul>
 <li><strong>Plumbing matters first.</strong> In run 1, most models produced no usable answer. Reading the traces showed why: models asked for flights <em>after</em> the decision time, the tool raised an exception, and the run died. Returning tool errors to the model as text (“window outside the authorised history, correct the arguments”) let it recover; in run 2, qwen3:8b answered every case.</li>
 <li><strong>The agent is cautious where the baseline is blind.</strong> On both sensor-drift engines, qwen3:8b recommended <em>intensify monitoring</em> (acceptable) where the baseline said “all fine”. But it also missed both fouling cases, while the baseline caught one.</li>
@@ -760,7 +776,7 @@ Giannakakis, P., S. Razakarivony, S. Thepaut, et al. 2025. <em>OpenDeckSMR: A Ge
 // Quarto books mark the first navbar link active on every page; fix it by URL.
 document.addEventListener("DOMContentLoaded", () => {
   const here = location.pathname.split("/").pop() || "index.html";
-  const map = { "research.html": 0, "01-EDA.html": 1, "02-tgv-delays.html": 1,
+  const map = { "research.html": 0, "alzheimer-fyp.html": 0, "01-EDA.html": 1, "02-tgv-delays.html": 1,
                 "03-agentic-phm.html": 1, "04-coursework.html": 1,
                 "development.html": 2, "about.html": 3 };
   const links = document.querySelectorAll(".navbar .navbar-nav .nav-link");
